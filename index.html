@@ -1,0 +1,409 @@
+- Background images  
+- Descriptive text  
+- Buttons  
+- Video  
+- Image gallery  
+- Navigation bar  
+- Text fields  
+- Search field  
+- Nice, modern style!
+
+Just copy & save as `index.html`, open in your browser, and enjoy!
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fast Food Center</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #ff164b;
+      --yellow: #ffd230;
+      --bg: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1500&q=80');
+      --nav-bg: rgba(255,255,255,0.92);
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      min-height: 100%;
+      background: var(--bg) no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+    body {
+      backdrop-filter: blur(2px) grayscale(0.1);
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--nav-bg);
+      padding: 0.8rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--red);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.3rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover {
+      color: var(--red);
+    }
+    /* END NAV */
+
+    .container {
+      max-width: 1100px;
+      margin: 32px auto;
+      background: rgba(255,255,255,0.93);
+      padding: 2.5rem 2rem 2rem 2rem;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero-desc {
+      flex: 2.5;
+    }
+    .hero img {
+      flex: 1.2;
+      max-width: 260px;
+      border-radius: 1.2em;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    .hero-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+    .hero-text {
+      font-size: 1.3rem;
+      margin-bottom: 1.6rem;
+    }
+    .btn-main {
+      background: var(--red);
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.8em 2.1em;
+      border: none;
+      border-radius: 2em;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.2s;
+      box-shadow: 0 2px 12px rgba(230,45,70,0.08);
+    }
+    .btn-main:hover {
+      background: var(--yellow);
+      color: var(--red);
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    /* SEARCH */
+    .search-section {
+      margin: 2rem 0 1.5rem;
+      text-align: center;
+    }
+    .search-section input[type="text"] {
+      padding: 0.7em 1.3em;
+      border: 2px solid var(--red);
+      border-radius: 2em;
+      font-size: 1.05rem;
+      outline: none;
+      margin-right: 0.8em;
+      width: clamp(150px, 50vw, 320px);
+      transition: border 0.15s;
+    }
+    .search-section input[type="text"]:focus {
+      border: 2px solid var(--yellow);
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 1.1rem;
+      margin: 1.5rem 0 2rem 0;
+    }
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 13px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: transform 0.14s;
+    }
+    .gallery img:hover {
+      transform: scale(1.045);
+      box-shadow: 0 6px 16px rgba(255, 22, 75, 0.13);
+    }
+
+    /* MENU FORM */
+    .menu-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      background: #fafafa;
+      padding: 1.6em 1.5em;
+      border-radius: 1em;
+      box-shadow: 0 1px 8px rgba(255,210,48,0.09);
+    }
+    .menu-form label {
+      font-weight: 500;
+      color: #aa6767;
+    }
+    .menu-form input[type="text"],
+    .menu-form input[type="number"] {
+      margin-left: 0.3em;
+      padding: 0.5em 1.2em;
+      border: 1.5px solid #ededed;
+      border-radius: 2em;
+      min-width: 150px;
+      outline: none;
+      font-size: 1rem;
+      transition: border 0.11s
+    }
+    .menu-form input[type="text"]:focus,
+    .menu-form input[type="number"]:focus {
+      border: 1.5px solid var(--red);
+    }
+    .menu-form button {
+      margin-left: 0.65em;
+    }
+
+    /* VIDEO */
+    .video-section {
+      text-align: center;
+      margin: 2.6rem 0 2rem 0;
+    }
+    .video-section h2 {
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 0.6em;
+    }
+    .video-section video {
+      border-radius: 16px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.15);
+      width: min(80vw,600px);
+      max-width: 100%;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2em;
+      color: #fff;
+      background: linear-gradient(90deg, var(--red), var(--yellow));
+      font-size: 1rem;
+      letter-spacing: 1.2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .container {
+        padding: 1.2rem 0.45rem;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero img {
+        margin-top: 1.3rem;
+      }
+      .gallery img {
+        height: 130px;
+      }
+      .menu-form {
+        flex-direction: column;
+        gap: 0.7em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">FastFoodCenter</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#gallery">Menu Gallery</a>
+      <a href="#video">Promo Video</a>
+      <a href="#menuForm">Add Menu</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  
+  <!-- MAIN CONTENT -->
+  <div class="container" id="home">
+    <!-- HERO / LANDING -->
+    <section class="hero">
+      <div class="hero-desc">
+        <div class="hero-title">Welcome to Fast Food Center!</div>
+        <div class="hero-text">
+          Craving a quick, delicious bite? <b>Fast Food Center</b> serves up the city’s best burgers, crispy fries, cheesy pizzas and more—all made fresh and served with a smile! Whether you're on-the-go or dining with friends, we've got the flavors you love. Order now and satisfy your hunger, fast! 🚀
+        </div>
+        <button class="btn-main" onclick="window.location='#gallery'">Explore Menu</button>
+      </div>
+      <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef61?auto=format&fit=crop&w=400&q=80" 
+        alt="Burgers and Fries" />
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+      <input id="searchInput" type="text" placeholder="Search menu..."/>
+      <button class="btn-main" onclick="searchGallery()">Search</button>
+    </section>
+
+    <!-- MENU FORM -->
+    <section id="menuForm" class="menu-form">
+      <label>
+        Name:
+        <input id="menuName" type="text" placeholder="Burger" required />
+      </label>
+      <label>
+        Price ($):
+        <input id="menuPrice" type="number" min="1" max="99" placeholder="5" />
+      </label>
+      <label>
+        Image URL:
+        <input id="menuImg" type="text" placeholder="Paste image URL" />
+      </label>
+      <button class="btn-main" onclick="addMenuItem()">Add Menu Item</button>
+    </section>
+    
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Burger" data-title="Burger" data-price="5"/>
+      <img src="https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=400&q=80" alt="Pizza" data-title="Pizza" data-price="7"/>
+      <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=400&q=80" alt="Fries" data-title="Fries" data-price="3"/>
+      <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef61?auto=format&fit=crop&w=400&q=80" alt="Chicken Wings" data-title="Wings" data-price="6"/>
+      <img src="https://images.unsplash.com/photo-1510626176961-4b57d4fbad04?auto=format&fit=crop&w=400&q=80" alt="Combo" data-title="Combo Meal" data-price="9"/>
+      <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80" alt="Soft Drink" data-title="Drink" data-price="2"/>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section class="video-section" id="video">
+      <h2>Watch Our Promo!</h2>
+      <video autoplay muted loop controls poster="https://images.unsplash.com/photo-1510626176961-4b57d4fbad04?auto=format&fit=crop&w=400&q=80">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"/>
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 style="color:var(--red);margin-bottom:0.5em;">Contact Us</h2>
+      <form onsubmit="event.preventDefault(); submitContactForm();">
+        <label>
+          <input type="text" id="contactName" placeholder="Your Name" required style="margin-right:1em;padding:0.7em 1.2em;border-radius:2em;border:1.5px solid #ededed;font-size:1em"/>
+        </label>
+        <label>
+          <input type="email" id="contactEmail" placeholder="Your Email" required style="margin-right:1em;padding:0.7em 1.2em;border-radius:2em;border:1.5px solid #ededed;font-size:1em"/>
+        </label>
+        <label>
+          <input type="text" id="contactMsg" placeholder="Message" style="width:220px;padding:0.7em 1.2em;border-radius:2em;border:1.5px solid #ededed;font-size:1em"/>
+        </label>
+        <button type="submit" class="btn-main" style="margin-left:1em;">Send</button>
+      </form>
+      <div id="contactResult" style="margin-top:1em;font-weight:500;"></div>
+    </section>
+    
+  </div>
+  <footer>🍔 Fast Food Center &copy; 2024. All Rights Reserved.</footer>
+
+<script>
+  // Menu Search Function
+  function searchGallery() {
+    const input = document.getElementById('searchInput').value.toLowerCase().trim();
+    const images = document.querySelectorAll('.gallery img');
+    images.forEach(img => {
+      const title = img.getAttribute('data-title').toLowerCase();
+      if (!input || title.includes(input)) {
+        img.style.display = "";
+      } else {
+        img.style.display = "none";
+      }
+    });
+  }
+
+  // Add Menu Item Function
+  function addMenuItem() {
+    const name = document.getElementById('menuName').value.trim();
+    const price = document.getElementById('menuPrice').value.trim();
+    const imgUrl = document.getElementById('menuImg').value.trim()
+      || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80';
+
+    if(!name || !price || isNaN(Number(price))) {
+      alert('Please enter menu name and a valid price.');
+      return;
+    }
+
+    const gallery = document.querySelector('.gallery');
+    const newImg = document.createElement('img');
+    newImg.src = imgUrl;
+    newImg.setAttribute('alt', name);
+    newImg.setAttribute('data-title', name);
+    newImg.setAttribute('data-price', price);
+    newImg.style.animation = "fadein 0.8s";
+    gallery.appendChild(newImg);
+
+    // Reset fields
+    document.getElementById('menuName').value = "";
+    document.getElementById('menuPrice').value = "";
+    document.getElementById('menuImg').value = "";
+  }
+
+  // Contact Form
+  function submitContactForm() {
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const msg = document.getElementById('contactMsg').value.trim();
+    if (!name || !email) {
+      document.getElementById('contactResult').textContent = "Please provide name and email.";
+      return;
+    }
+    document.getElementById('contactResult').textContent = "Thanks for your message, " + name + "! We'll be in touch soon. 🍟";
+    document.getElementById('contactName').value = "";
+    document.getElementById('contactEmail').value = "";
+    document.getElementById('contactMsg').value = "";
+  }
+
+  // Press Enter to Search
+  document.getElementById('searchInput').addEventListener('keyup', function(e) {
+    if (e.key === "Enter") searchGallery();
+  });
+</script>
+</body>
+</html>
